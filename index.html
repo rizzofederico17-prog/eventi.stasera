@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
@@ -168,18 +168,4 @@ document.getElementById("closeModal").addEventListener("click",closeModal);
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 document.getElementById("publishBtn").addEventListener("click",()=>{
   document.getElementById("modalContent").innerHTML=`
-    <p class="eyebrow">PUBBLICA EVENTO</p>
-    <h2>Inserisci il tuo evento</h2>
-    <input placeholder="Nome evento">
-    <input placeholder="Città">
-    <input placeholder="Locale / luogo">
-    <input placeholder="Data e ora">
-    <textarea rows="4" placeholder="Descrizione"></textarea>
-    <button class="submit" onclick="alert('Demo: nella versione reale il modulo invierà l'evento all'area admin.');closeModal()">Invia evento</button>`;
-  document.getElementById("modal").classList.remove("hidden");
-});
-renderEvents();
-
-</script>
-</body>
-</html>
+    <p class="eyebrow">PUBBLICA EVENTO
