@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosa c'è Stasera? — Eventi vicino a te</title>
+  <meta name="description" content="Scopri feste, DJ set, concerti, sagre e serate vicino a te.">
+  <style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;background:#08080c;color:#fff}button,input,select{font:inherit}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid #202027;background:#08080c;position:sticky;top:0;z-index:10}.logo{font-size:24px;font-weight:900}.logo span,footer span{color:#a855f7}.nav nav{display:flex;gap:28px}.nav a{color:#ddd;text-decoration:none;font-size:14px}.location{border:1px solid #292936;background:#14141c;color:#fff;border-radius:12px;padding:10px 14px}.hero{min-height:570px;padding:100px 6%;display:flex;align-items:center;background:radial-gradient(circle at 75% 35%,#4b176d 0,transparent 35%),linear-gradient(120deg,#09090d 35%,#180d24 100%)}.hero-content{max-width:900px}.eyebrow{color:#b45cff;font-size:12px;font-weight:800;letter-spacing:1.8px}.hero h1{font-size:clamp(42px,7vw,78px);line-height:.98;margin:16px 0}.hero h1 span{color:#a855f7}.subtitle{max-width:600px;color:#c5c5cf;font-size:18px;line-height:1.6}.search-box{margin-top:30px;background:#fff;border-radius:15px;padding:7px;display:flex;max-width:850px;box-shadow:0 20px 70px #0008}.search-box select,.search-box input{border:0;outline:0;padding:15px;background:#fff;color:#222}.search-box select{border-right:1px solid #ddd}.search-box input{flex:1;min-width:100px}.search-box button{border:0;background:#8b35df;color:#fff;border-radius:10px;padding:0 20px;font-weight:800}.categories{padding:25px 6%;display:flex;gap:10px;overflow:auto;border-bottom:1px solid #191921}.category{white-space:nowrap;background:#111119;border:1px solid #282833;color:#ddd;padding:11px 16px;border-radius:999px}.category.active{background:#8b35df;border-color:#8b35df;color:#fff}.section{padding:70px 6%}.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.section h2,.publish h2{font-size:34px;margin:5px 0}.grid,.venues{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card,.venues article{background:#111118;border:1px solid #262631;border-radius:18px;overflow:hidden}.card-image{height:190px;background-size:cover;background-position:center;position:relative}.date{position:absolute;top:12px;left:12px;background:#fff;color:#111;border-radius:10px;padding:8px;text-align:center;font-weight:900}.date small{display:block;font-size:10px;color:#777}.card-body{padding:17px}.tag{display:inline-block;font-size:11px;color:#d48cff;background:#29143a;padding:5px 8px;border-radius:6px}.card h3{margin:10px 0 6px;font-size:20px}.card p,.venues p{color:#999;font-size:13px}.card button{width:100%;margin-top:8px;border:1px solid #393945;background:#181821;color:#fff;border-radius:10px;padding:10px}.venues article{padding-bottom:16px}.venues h3,.venues p{padding:0 16px}.venue-photo{height:160px;background-size:cover;background-position:center}.p1{background:linear-gradient(135deg,#3a1765,#b34cf2)}.p2{background:linear-gradient(135deg,#49301b,#d69b58)}.p3{background:linear-gradient(135deg,#254a39,#b58a53)}.p4{background:linear-gradient(135deg,#111f4c,#2466c5)}.publish{margin:20px 6% 80px;padding:38px;border-radius:22px;background:linear-gradient(110deg,#5e1da0,#9a3bea);display:flex;align-items:center;justify-content:space-between;gap:20px}.publish p{color:#eee;max-width:650px}.publish button{border:0;background:#fff;color:#5d1a99;padding:14px 20px;border-radius:10px;font-weight:900}.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}.hidden{display:none}.modal-card{max-width:520px;width:100%;background:#14141c;border:1px solid #343441;border-radius:20px;padding:28px;position:relative}.close{position:absolute;right:15px;top:12px;background:none;border:0;color:#fff;font-size:28px}.modal-card input,.modal-card textarea{width:100%;margin:7px 0 14px;padding:12px;border-radius:9px;border:1px solid #333;background:#0d0d12;color:#fff}.modal-card button.submit{background:#8b35df;color:#fff;border:0;padding:12px 18px;border-radius:9px;font-weight:800}footer{padding:40px 6%;border-top:1px solid #222;color:#888}@media(max-width:900px){.grid,.venues{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}@media(max-width:600px){.hero{padding:70px 5%}.search-box{flex-direction:column}.search-box select,.search-box input,.search-box button{padding:14px;border:0}.grid,.venues{grid-template-columns:1fr}.publish{margin-left:5%;margin-right:5%;padding:25px;flex-direction:column;align-items:flex-start}}
+
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="logo">Cosa c'è <span>Stasera?</span></div>
+    <nav>
+      <a href="#eventi">Eventi</a>
+      <a href="#locali">Locali</a>
+      <a href="#pubblica">Pubblica evento</a>
+    </nav>
+    <button class="location" id="locationBtn">📍 Lecce</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">EVENTI • LOCALI • SERATE</p>
+        <h1>Scopri i migliori<br><span>eventi vicino a te.</span></h1>
+        <p class="subtitle">Feste, DJ set, concerti, sagre e tanto altro. Tutto in un unico posto.</p>
+
+        <div class="search-box">
+          <select id="city">
+            <option value="tutti">Tutta la zona</option>
+            <option value="Lecce">Lecce</option>
+            <option value="Gallipoli">Gallipoli</option>
+            <option value="Soleto">Soleto</option>
+            <option value="Nardò">Nardò</option>
+          </select>
+          <input id="search" type="search" placeholder="Cerca evento, locale o artista...">
+          <button id="searchBtn">🔎 Cerca</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories">
+      <button class="category active" data-category="Tutti">✨ Tutti</button>
+      <button class="category" data-category="DJ Set">🎧 DJ Set</button>
+      <button class="category" data-category="Feste">🎉 Feste</button>
+      <button class="category" data-category="Concerti">🎤 Concerti</button>
+      <button class="category" data-category="Sagre">🍕 Sagre</button>
+      <button class="category" data-category="Discoteche">🪩 Discoteche</button>
+    </section>
+
+    <section id="eventi" class="section">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">14 AGOSTO 2026</p>
+          <h2>Eventi in evidenza</h2>
+        </div>
+        <span id="resultCount"></span>
+      </div>
+      <div id="eventsGrid" class="grid"></div>
+    </section>
+
+    <section id="locali" class="section">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">SCOPRI DOVE ANDARE</p>
+          <h2>Locali in evidenza</h2>
+        </div>
+      </div>
+      <div class="venues">
+        <article><div class="venue-photo p1"></div><h3>Praja Gallipoli</h3><p>Gallipoli • Discoteca</p></article>
+        <article><div class="venue-photo p2"></div><h3>Masseria Ospitale</h3><p>Lecce • Eventi & feste</p></article>
+        <article><div class="venue-photo p3"></div><h3>Casa di Salvatore P.</h3><p>Soleto • Location</p></article>
+        <article><div class="venue-photo p4"></div><h3>Area 51</h3><p>Nardò • Discoteca</p></article>
+      </div>
+    </section>
+
+    <section id="pubblica" class="publish">
+      <div>
+        <p class="eyebrow">SEI UN ORGANIZZATORE?</p>
+        <h2>Fai conoscere il tuo evento.</h2>
+        <p>Pubblicalo sul sito e raggiungi le persone che cercano cosa fare nella tua zona.</p>
+      </div>
+      <button id="publishBtn">+ Pubblica un evento</button>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" id="closeModal">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Cosa c'è <span>Stasera?</span></strong>
+    <p>Prototipo — prima versione del progetto.</p>
+  </footer>
+
+  <script>
+const events = [
+  {title:"Ferragosto in Masseria", city:"Lecce", type:"Feste", place:"Masseria Ospitale", time:"22:00", price:"€15", img:"linear-gradient(135deg,#5d3217,#e1a153)"},
+  {title:"Checco Sax DJ Set", city:"Soleto", type:"DJ Set", place:"Casa di Salvatore P.", time:"22:30", price:"€13", img:"linear-gradient(135deg,#36105b,#d33cff)"},
+  {title:"Red Valley Festival", city:"Tuglie", type:"Concerti", place:"Red Valley", time:"21:30", price:"€20", img:"linear-gradient(135deg,#260b15,#e83e68)"},
+  {title:"Sabato Notte", city:"Gallipoli", type:"Discoteche", place:"Praja Gallipoli", time:"23:30", price:"€18", img:"linear-gradient(135deg,#10215c,#276dff)"},
+  {title:"Sagra del Panzerotto", city:"Nardò", type:"Sagre", place:"Piazza Centrale", time:"20:00", price:"Gratis", img:"linear-gradient(135deg,#4a2414,#d88b38)"},
+  {title:"Summer Beats", city:"Lecce", type:"DJ Set", place:"Area 51", time:"23:00", price:"€10", img:"linear-gradient(135deg,#1a0e47,#913cff)"}
+];
+
+let currentCategory = "Tutti";
+
+function renderEvents() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const city = document.getElementById("city").value;
+  const filtered = events.filter(e =>
+    (currentCategory === "Tutti" || e.type === currentCategory) &&
+    (city === "tutti" || e.city === city) &&
+    (`${e.title} ${e.place} ${e.city} ${e.type}`.toLowerCase().includes(query))
+  );
+
+  const grid = document.getElementById("eventsGrid");
+  grid.innerHTML = filtered.map((e,i)=>`
+    <article class="card">
+      <div class="card-image" style="background:${e.img}">
+        <div class="date"><small>AGO</small>14</div>
+      </div>
+      <div class="card-body">
+        <span class="tag">${e.type}</span>
+        <h3>${e.title}</h3>
+        <p>📍 ${e.place} • ${e.city}</p>
+        <p>🕒 ${e.time} • ${e.price}</p>
+        <button onclick="showEvent(${i})">Vedi evento</button>
+      </div>
+    </article>`).join("");
+
+  document.getElementById("resultCount").textContent = `${filtered.length} eventi`;
+}
+
+function showEvent(index) {
+  const e = events[index];
+  document.getElementById("modalContent").innerHTML = `
+    <p class="eyebrow">${e.type.toUpperCase()}</p>
+    <h2>${e.title}</h2>
+    <p>📍 ${e.place}, ${e.city}</p>
+    <p>🕒 14 agosto 2026 — ${e.time}</p>
+    <p>🎟️ Ingresso: ${e.price}</p>
+    <p>Questa è una demo. Nella versione reale qui ci saranno descrizione, foto, contatti, mappa e pulsante per prenotare/acquistare.</p>
+    <button class="submit" onclick="closeModal()">Chiudi</button>`;
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+function closeModal(){document.getElementById("modal").classList.add("hidden")}
+
+document.querySelectorAll(".category").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCategory=btn.dataset.category;
+    renderEvents();
+  });
+});
+document.getElementById("searchBtn").addEventListener("click",renderEvents);
+document.getElementById("search").addEventListener("input",renderEvents);
+document.getElementById("city").addEventListener("change",renderEvents);
+document.getElementById("closeModal").addEventListener("click",closeModal);
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.getElementById("publishBtn").addEventListener("click",()=>{
+  document.getElementById("modalContent").innerHTML=`
+    <p class="eyebrow">PUBBLICA EVENTO</p>
+    <h2>Inserisci il tuo evento</h2>
+    <input placeholder="Nome evento">
+    <input placeholder="Città">
+    <input placeholder="Locale / luogo">
+    <input placeholder="Data e ora">
+    <textarea rows="4" placeholder="Descrizione"></textarea>
+    <button class="submit" onclick="alert('Demo: nella versione reale il modulo invierà l'evento all'area admin.');closeModal()">Invia evento</button>`;
+  document.getElementById("modal").classList.remove("hidden");
+});
+renderEvents();
+
+</script>
+</body>
+</html>
