@@ -1,171 +1,1556 @@
-!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cosa c'è Stasera? — Eventi vicino a te</title>
-  <meta name="description" content="Scopri feste, DJ set, concerti, sagre e serate vicino a te.">
-  <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;background:#08080c;color:#fff}button,input,select{font:inherit}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid #202027;background:#08080c;position:sticky;top:0;z-index:10}.logo{font-size:24px;font-weight:900}.logo span,footer span{color:#a855f7}.nav nav{display:flex;gap:28px}.nav a{color:#ddd;text-decoration:none;font-size:14px}.location{border:1px solid #292936;background:#14141c;color:#fff;border-radius:12px;padding:10px 14px}.hero{min-height:570px;padding:100px 6%;display:flex;align-items:center;background:radial-gradient(circle at 75% 35%,#4b176d 0,transparent 35%),linear-gradient(120deg,#09090d 35%,#180d24 100%)}.hero-content{max-width:900px}.eyebrow{color:#b45cff;font-size:12px;font-weight:800;letter-spacing:1.8px}.hero h1{font-size:clamp(42px,7vw,78px);line-height:.98;margin:16px 0}.hero h1 span{color:#a855f7}.subtitle{max-width:600px;color:#c5c5cf;font-size:18px;line-height:1.6}.search-box{margin-top:30px;background:#fff;border-radius:15px;padding:7px;display:flex;max-width:850px;box-shadow:0 20px 70px #0008}.search-box select,.search-box input{border:0;outline:0;padding:15px;background:#fff;color:#222}.search-box select{border-right:1px solid #ddd}.search-box input{flex:1;min-width:100px}.search-box button{border:0;background:#8b35df;color:#fff;border-radius:10px;padding:0 20px;font-weight:800}.categories{padding:25px 6%;display:flex;gap:10px;overflow:auto;border-bottom:1px solid #191921}.category{white-space:nowrap;background:#111119;border:1px solid #282833;color:#ddd;padding:11px 16px;border-radius:999px}.category.active{background:#8b35df;border-color:#8b35df;color:#fff}.section{padding:70px 6%}.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.section h2,.publish h2{font-size:34px;margin:5px 0}.grid,.venues{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card,.venues article{background:#111118;border:1px solid #262631;border-radius:18px;overflow:hidden}.card-image{height:190px;background-size:cover;background-position:center;position:relative}.date{position:absolute;top:12px;left:12px;background:#fff;color:#111;border-radius:10px;padding:8px;text-align:center;font-weight:900}.date small{display:block;font-size:10px;color:#777}.card-body{padding:17px}.tag{display:inline-block;font-size:11px;color:#d48cff;background:#29143a;padding:5px 8px;border-radius:6px}.card h3{margin:10px 0 6px;font-size:20px}.card p,.venues p{color:#999;font-size:13px}.card button{width:100%;margin-top:8px;border:1px solid #393945;background:#181821;color:#fff;border-radius:10px;padding:10px}.venues article{padding-bottom:16px}.venues h3,.venues p{padding:0 16px}.venue-photo{height:160px;background-size:cover;background-position:center}.p1{background:linear-gradient(135deg,#3a1765,#b34cf2)}.p2{background:linear-gradient(135deg,#49301b,#d69b58)}.p3{background:linear-gradient(135deg,#254a39,#b58a53)}.p4{background:linear-gradient(135deg,#111f4c,#2466c5)}.publish{margin:20px 6% 80px;padding:38px;border-radius:22px;background:linear-gradient(110deg,#5e1da0,#9a3bea);display:flex;align-items:center;justify-content:space-between;gap:20px}.publish p{color:#eee;max-width:650px}.publish button{border:0;background:#fff;color:#5d1a99;padding:14px 20px;border-radius:10px;font-weight:900}.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}.hidden{display:none}.modal-card{max-width:520px;width:100%;background:#14141c;border:1px solid #343441;border-radius:20px;padding:28px;position:relative}.close{position:absolute;right:15px;top:12px;background:none;border:0;color:#fff;font-size:28px}.modal-card input,.modal-card textarea{width:100%;margin:7px 0 14px;padding:12px;border-radius:9px;border:1px solid #333;background:#0d0d12;color:#fff}.modal-card button.submit{background:#8b35df;color:#fff;border:0;padding:12px 18px;border-radius:9px;font-weight:800}footer{padding:40px 6%;border-top:1px solid #222;color:#888}@media(max-width:900px){.grid,.venues{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}@media(max-width:600px){.hero{padding:70px 5%}.search-box{flex-direction:column}.search-box select,.search-box input,.search-box button{padding:14px;border:0}.grid,.venues{grid-template-columns:1fr}.publish{margin-left:5%;margin-right:5%;padding:25px;flex-direction:column;align-items:flex-start}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09070f">
+<meta name="description" content="Stasera — scopri eventi, feste, DJ set, concerti e serate nel Salento.">
+<title>Stasera — Eventi nel Salento</title>
 
+<style>
+:root{
+--bg:#09070f;
+--card:#15111d;
+--line:#2a2434;
+--txt:#fff;
+--muted:#aaa3b4;
+--p:#9b35ff;
+--p2:#c35cff;
+--green:#63e58b
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--txt);
+font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+.wrap{
+width:min(1100px,92%);
+margin:auto
+}
+
+header{
+position:sticky;
+top:0;
+z-index:5;
+background:#09070fe8;
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--line)
+}
+
+nav{
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between
+}
+
+.logo{
+font-size:24px;
+font-weight:900
+}
+
+.logo i{
+color:var(--p2);
+font-style:normal
+}
+
+.links{
+display:flex;
+gap:22px
+}
+
+.links a{
+color:#ddd;
+text-decoration:none;
+font-size:14px
+}
+
+.btn{
+border:0;
+border-radius:13px;
+padding:12px 17px;
+font-weight:800
+}
+
+.primary{
+background:linear-gradient(135deg,var(--p),var(--p2));
+color:white
+}
+
+.secondary{
+background:#211c29;
+color:white;
+border:1px solid var(--line)
+}
+
+.hero{
+padding:75px 0 55px;
+background:
+radial-gradient(circle at 75% 35%,#7621a955,transparent 30%),
+radial-gradient(circle at 10% 80%,#c35cff20,transparent 25%)
+}
+
+.ey{
+color:#c45cff;
+letter-spacing:3px;
+font-size:13px;
+font-weight:900
+}
+
+.hero h1{
+font-size:clamp(46px,8vw,82px);
+line-height:.96;
+letter-spacing:-4px;
+max-width:850px;
+margin:18px 0
+}
+
+.hero h1 span{
+color:var(--p2)
+}
+
+.hero p{
+max-width:680px;
+font-size:20px;
+line-height:1.5;
+color:#c4bdcc
+}
+
+.search{
+background:white;
+padding:16px;
+border-radius:20px;
+margin-top:30px
+}
+
+.searchgrid{
+display:grid;
+grid-template-columns:170px 1fr 125px;
+gap:10px
+}
+
+.search input,
+.search select{
+width:100%;
+padding:14px;
+border:1px solid #ddd;
+border-radius:12px;
+color:#222;
+background:#fff
+}
+
+.search button{
+border:0;
+border-radius:12px;
+background:var(--p);
+color:#fff;
+font-weight:900
+}
+
+section{
+padding:45px 0
+}
+
+.head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+margin-bottom:20px
+}
+
+.head h2{
+font-size:30px;
+margin:3px 0
+}
+
+.muted{
+color:var(--muted)
+}
+
+.filters{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:20px
+}
+
+.filter{
+border:1px solid var(--line);
+background:var(--card);
+color:#ddd;
+border-radius:99px;
+padding:9px 13px
+}
+
+.filter.active{
+background:#8f2ff52b;
+border-color:#a946ff
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px
+}
+
+.event{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:19px;
+overflow:hidden
+}
+
+.pic{
+height:175px;
+background:linear-gradient(135deg,#341652,#100c15);
+display:grid;
+place-items:center;
+font-size:50px;
+position:relative
+}
+
+.pic img{
+width:100%;
+height:100%;
+object-fit:cover
+}
+
+.tag{
+position:absolute;
+top:10px;
+left:10px;
+background:#000a;
+padding:7px 10px;
+border-radius:99px;
+font-size:12px
+}
+
+.body{
+padding:16px
+}
+
+.body h3{
+margin:0 0 8px;
+font-size:20px
+}
+
+.meta{
+color:#c2bbc9;
+font-size:14px;
+line-height:1.7
+}
+
+.price{
+font-weight:900;
+margin-top:10px
+}
+
+.free{
+color:var(--green)
+}
+
+.actions{
+display:flex;
+margin-top:14px
+}
+
+.actions button{
+flex:1
+}
+
+.empty{
+grid-column:1/-1;
+text-align:center;
+padding:45px;
+border:1px dashed var(--line);
+border-radius:20px;
+color:var(--muted)
+}
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px
+}
+
+.panel{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:20px;
+padding:25px
+}
+
+.panel h3{
+font-size:22px
+}
+
+.steps{
+display:grid;
+gap:14px
+}
+
+.step{
+display:flex;
+gap:12px
+}
+
+.num{
+width:32px;
+height:32px;
+border-radius:10px;
+background:#9b35ff2b;
+color:#d69bff;
+display:grid;
+place-items:center;
+font-weight:900;
+flex:none
+}
+
+footer{
+border-top:1px solid var(--line);
+padding:35px 0;
+color:#918a9b
+}
+
+.foot{
+display:flex;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#000b;
+z-index:20;
+padding:18px;
+align-items:center;
+justify-content:center
+}
+
+.modal.show{
+display:flex
+}
+
+.box{
+width:min(680px,100%);
+max-height:92vh;
+overflow:auto;
+background:#15111d;
+border:1px solid var(--line);
+border-radius:22px;
+padding:22px
+}
+
+.mh{
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.close{
+background:#241f2c;
+color:#fff;
+border:1px solid var(--line);
+border-radius:12px;
+width:42px;
+height:42px;
+font-size:22px
+}
+
+.form{
+display:grid;
+gap:12px
+}
+
+.form label{
+font-size:13px;
+color:#c9c1d0;
+font-weight:700
+}
+
+.form input,
+.form select,
+.form textarea{
+width:100%;
+background:#0d0a12;
+border:1px solid var(--line);
+border-radius:12px;
+color:#fff;
+padding:13px
+}
+
+.form textarea{
+min-height:100px
+}
+
+.two{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
+.notice{
+padding:12px;
+border-radius:12px;
+background:#6be48d12;
+border:1px solid #6be48d33;
+color:#b9ecc7;
+font-size:13px
+}
+
+.detailimg{
+width:100%;
+max-height:300px;
+object-fit:cover;
+border-radius:14px
+}
+
+.detail{
+line-height:1.7;
+color:#c8c0ce
+}
+
+.toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+color:#17121c;
+padding:12px 17px;
+border-radius:13px;
+font-weight:800;
+display:none;
+z-index:30
+}
+
+.toast.on{
+display:block
+}
+
+@media(max-width:800px){
+
+.links{
+display:none
+}
+
+.grid{
+grid-template-columns:1fr 1fr
+}
+
+.searchgrid{
+grid-template-columns:1fr 1fr
+}
+
+.searchgrid button{
+grid-column:1/-1
+}
+
+.about{
+grid-template-columns:1fr
+}
+
+}
+
+@media(max-width:560px){
+
+.grid{
+grid-template-columns:1fr
+}
+
+.searchgrid{
+grid-template-columns:1fr
+}
+
+.searchgrid button{
+grid-column:auto
+}
+
+.two{
+grid-template-columns:1fr
+}
+
+.hero h1{
+letter-spacing:-2.5px
+}
+
+}
 </style>
 </head>
+
 <body>
-  <header class="nav">
-    <div class="logo">Cosa c'è <span>Stasera?</span></div>
-    <nav>
-      <a href="#eventi">Eventi</a>
-      <a href="#locali">Locali</a>
-      <a href="#pubblica">Pubblica evento</a>
-    </nav>
-    <button class="location" id="locationBtn">📍 Lecce</button>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">EVENTI • LOCALI • SERATE</p>
-        <h1>Scopri i migliori<br><span>eventi vicino a te.</span></h1>
-        <p class="subtitle">Feste, DJ set, concerti, sagre e tanto altro. Tutto in un unico posto.</p>
+<header>
+<div class="wrap">
 
-        <div class="search-box">
-          <select id="city">
-            <option value="tutti">Tutta la zona</option>
-            <option value="Lecce">Lecce</option>
-            <option value="Gallipoli">Gallipoli</option>
-            <option value="Soleto">Soleto</option>
-            <option value="Nardò">Nardò</option>
-          </select>
-          <input id="search" type="search" placeholder="Cerca evento, locale o artista...">
-          <button id="searchBtn">🔎 Cerca</button>
-        </div>
-      </div>
-    </section>
+<nav>
 
-    <section class="categories">
-      <button class="category active" data-category="Tutti">✨ Tutti</button>
-      <button class="category" data-category="DJ Set">🎧 DJ Set</button>
-      <button class="category" data-category="Feste">🎉 Feste</button>
-      <button class="category" data-category="Concerti">🎤 Concerti</button>
-      <button class="category" data-category="Sagre">🍕 Sagre</button>
-      <button class="category" data-category="Discoteche">🪩 Discoteche</button>
-    </section>
+<div class="logo">
+stasera<i>.</i>
+</div>
 
-    <section id="eventi" class="section">
-      <div class="section-title">
-        <div>
-          <p class="eyebrow">14 AGOSTO 2026</p>
-          <h2>Eventi in evidenza</h2>
-        </div>
-        <span id="resultCount"></span>
-      </div>
-      <div id="eventsGrid" class="grid"></div>
-    </section>
+<div class="links">
+<a href="#eventi">Eventi</a>
+<a href="#come">Come funziona</a>
+<a href="#contatti">Contatti</a>
+</div>
 
-    <section id="locali" class="section">
-      <div class="section-title">
-        <div>
-          <p class="eyebrow">SCOPRI DOVE ANDARE</p>
-          <h2>Locali in evidenza</h2>
-        </div>
-      </div>
-      <div class="venues">
-        <article><div class="venue-photo p1"></div><h3>Praja Gallipoli</h3><p>Gallipoli • Discoteca</p></article>
-        <article><div class="venue-photo p2"></div><h3>Masseria Ospitale</h3><p>Lecce • Eventi & feste</p></article>
-        <article><div class="venue-photo p3"></div><h3>Casa di Salvatore P.</h3><p>Soleto • Location</p></article>
-        <article><div class="venue-photo p4"></div><h3>Area 51</h3><p>Nardò • Discoteca</p></article>
-      </div>
-    </section>
+<button class="btn primary" onclick="openM('add')">
++ Pubblica evento
+</button>
 
-    <section id="pubblica" class="publish">
-      <div>
-        <p class="eyebrow">SEI UN ORGANIZZATORE?</p>
-        <h2>Fai conoscere il tuo evento.</h2>
-        <p>Pubblicalo sul sito e raggiungi le persone che cercano cosa fare nella tua zona.</p>
-      </div>
-      <button id="publishBtn">+ Pubblica un evento</button>
-    </section>
-  </main>
+</nav>
 
-  <div id="modal" class="modal hidden">
-    <div class="modal-card">
-      <button class="close" id="closeModal">×</button>
-      <div id="modalContent"></div>
-    </div>
-  </div>
+</div>
+</header>
 
-  <footer>
-    <strong>Cosa c'è <span>Stasera?</span></strong>
-    <p>Prototipo — prima versione del progetto.</p>
-  </footer>
 
-  <script>
-const events = [
-  {title:"Ferragosto in Masseria", city:"Lecce", type:"Feste", place:"Masseria Ospitale", time:"22:00", price:"€15", img:"linear-gradient(135deg,#5d3217,#e1a153)"},
-  {title:"Checco Sax DJ Set", city:"Soleto", type:"DJ Set", place:"Casa di Salvatore P.", time:"22:30", price:"€13", img:"linear-gradient(135deg,#36105b,#d33cff)"},
-  {title:"Red Valley Festival", city:"Tuglie", type:"Concerti", place:"Red Valley", time:"21:30", price:"€20", img:"linear-gradient(135deg,#260b15,#e83e68)"},
-  {title:"Sabato Notte", city:"Gallipoli", type:"Discoteche", place:"Praja Gallipoli", time:"23:30", price:"€18", img:"linear-gradient(135deg,#10215c,#276dff)"},
-  {title:"Sagra del Panzerotto", city:"Nardò", type:"Sagre", place:"Piazza Centrale", time:"20:00", price:"Gratis", img:"linear-gradient(135deg,#4a2414,#d88b38)"},
-  {title:"Summer Beats", city:"Lecce", type:"DJ Set", place:"Area 51", time:"23:00", price:"€10", img:"linear-gradient(135deg,#1a0e47,#913cff)"}
+<main>
+
+<section class="hero">
+
+<div class="wrap">
+
+<div class="ey">
+EVENTI • LOCALI • SERATE
+</div>
+
+<h1>
+Scopri i migliori
+<span>eventi vicino a te.</span>
+</h1>
+
+<p>
+Feste, DJ set, concerti, sagre e serate nel Salento.
+Tutto in un unico posto.
+</p>
+
+
+<div class="search">
+
+<div class="searchgrid">
+
+<select id="zone">
+
+<option value="">
+Tutta la zona
+</option>
+
+<option>Soleto</option>
+<option>Galatina</option>
+<option>Lecce</option>
+<option>Maglie</option>
+<option>Nardò</option>
+<option>Otranto</option>
+<option>Gallipoli</option>
+
+</select>
+
+<input
+id="q"
+placeholder="Cerca evento, locale o artista..."
+>
+
+<button onclick="render(true)">
+🔎 Cerca
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="eventi">
+
+<div class="wrap">
+
+<div class="head">
+
+<div>
+
+<div class="ey">
+IN PROGRAMMA
+</div>
+
+<h2>
+Eventi da non perdere
+</h2>
+
+</div>
+
+<div class="muted" id="count"></div>
+
+</div>
+
+
+<div class="filters">
+
+<button class="filter active" data-f="all">
+Tutti
+</button>
+
+<button class="filter" data-f="today">
+Stasera
+</button>
+
+<button class="filter" data-f="tomorrow">
+Domani
+</button>
+
+<button class="filter" data-f="weekend">
+Weekend
+</button>
+
+</div>
+
+
+<div class="grid" id="grid"></div>
+
+</div>
+
+</section>
+
+
+<section id="come">
+
+<div class="wrap">
+
+<div class="about">
+
+<div class="panel">
+
+<div class="ey">
+PER CHI CERCA
+</div>
+
+<h3>
+Trova la serata giusta.
+</h3>
+
+<p class="muted">
+Cerca per città, evento, locale o artista.
+Apri una scheda per vedere tutte le informazioni.
+</p>
+
+</div>
+
+
+<div class="panel">
+
+<div class="ey">
+PER ORGANIZZATORI
+</div>
+
+<h3>
+Pubblica il tuo evento.
+</h3>
+
+<div class="steps">
+
+<div class="step">
+
+<div class="num">
+1
+</div>
+
+<div>
+
+<b>
+Inserisci i dati
+</b>
+
+<div class="muted">
+Titolo, luogo, data, prezzo e descrizione.
+</div>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="num">
+2
+</div>
+
+<div>
+
+<b>
+Pubblica
+</b>
+
+<div class="muted">
+L'evento viene aggiunto subito alla pagina.
+</div>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="num">
+3
+</div>
+
+<div>
+
+<b>
+Fatti trovare
+</b>
+
+<div class="muted">
+Condividi Stasera con il tuo pubblico.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer id="contatti">
+
+<div class="wrap foot">
+
+<b>
+stasera.
+</b>
+
+<span>
+Eventi, feste e serate nel Salento.
+</span>
+
+</div>
+
+</footer>
+
+
+
+<div class="modal" id="add">
+
+<div class="box">
+
+<div class="mh">
+
+<div>
+
+<div class="ey">
+ORGANIZZATORI
+</div>
+
+<h2>
+Pubblica un evento
+</h2>
+
+</div>
+
+<button class="close" onclick="closeM('add')">
+×
+</button>
+
+</div>
+
+
+<p class="muted">
+Compila il modulo e pubblica la scheda.
+</p>
+
+
+<div class="notice">
+
+Questa versione salva gli eventi nel browser del dispositivo.
+
+</div>
+
+<br>
+
+
+<form class="form" id="form">
+
+
+<div>
+
+<label>
+Titolo *
+</label>
+
+<input
+name="title"
+required
+placeholder="Es. Ferragosto Party"
+>
+
+</div>
+
+
+<div class="two">
+
+<div>
+
+<label>
+Categoria
+</label>
+
+<select name="cat">
+
+<option>DJ Set</option>
+<option>Festa</option>
+<option>Concerto</option>
+<option>Sagra</option>
+<option>Serata</option>
+<option>Altro</option>
+
+</select>
+
+</div>
+
+
+<div>
+
+<label>
+Città *
+</label>
+
+<input
+name="city"
+required
+placeholder="Soleto"
+>
+
+</div>
+
+</div>
+
+
+<div class="two">
+
+<div>
+
+<label>
+Data *
+</label>
+
+<input
+name="date"
+type="date"
+required
+>
+
+</div>
+
+
+<div>
+
+<label>
+Ora *
+</label>
+
+<input
+name="time"
+type="time"
+required
+>
+
+</div>
+
+</div>
+
+
+<div>
+
+<label>
+Luogo / locale *
+</label>
+
+<input
+name="venue"
+required
+placeholder="Piazza, discoteca, locale..."
+>
+
+</div>
+
+
+<div class="two">
+
+<div>
+
+<label>
+Prezzo (€)
+</label>
+
+<input
+name="price"
+type="number"
+min="0"
+step=".50"
+placeholder="0"
+>
+
+</div>
+
+
+<div>
+
+<label>
+DJ / artista
+</label>
+
+<input
+name="artist"
+placeholder="Nome artista"
+>
+
+</div>
+
+</div>
+
+
+<div>
+
+<label>
+URL locandina
+</label>
+
+<input
+name="image"
+type="url"
+placeholder="https://..."
+>
+
+</div>
+
+
+<div>
+
+<label>
+Descrizione
+</label>
+
+<textarea
+name="desc"
+placeholder="Descrizione dell'evento..."
+></textarea>
+
+</div>
+
+
+<div>
+
+<label>
+Contatto / Instagram
+</label>
+
+<input
+name="contact"
+placeholder="@profilo o telefono"
+>
+
+</div>
+
+
+<button class="btn primary">
+🚀 Pubblica evento
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<div class="modal" id="detail">
+
+<div class="box">
+
+<div class="mh">
+
+<div>
+
+<div class="ey">
+EVENTO
+</div>
+
+<h2 id="dt"></h2>
+
+</div>
+
+<button class="close" onclick="closeM('detail')">
+×
+</button>
+
+</div>
+
+<div id="dc"></div>
+
+</div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+const D=(n)=>{
+
+let d=new Date();
+
+d.setDate(d.getDate()+n);
+
+return d.toISOString().slice(0,10);
+
+};
+
+
+const demo=[
+
+{
+id:1,
+title:"Ferragosto Party",
+cat:"Festa",
+city:"Soleto",
+date:D(0),
+time:"22:30",
+venue:"Soleto",
+price:13.12,
+artist:"DJ Checco Sax",
+image:"",
+desc:"Una grande serata di Ferragosto con musica e DJ set.",
+contact:"Prenotazioni tavoli"
+},
+
+{
+id:2,
+title:"Summer DJ Night",
+cat:"DJ Set",
+city:"Galatina",
+date:D(1),
+time:"23:00",
+venue:"Centro città",
+price:10,
+artist:"Special Guest",
+image:"",
+desc:"DJ set e musica dance per una notte d'estate.",
+contact:"Info in loco"
+},
+
+{
+id:3,
+title:"Sagra del Salento",
+cat:"Sagra",
+city:"Maglie",
+date:D(2),
+time:"20:30",
+venue:"Piazza principale",
+price:0,
+artist:"",
+image:"",
+desc:"Cibo, musica e tradizione salentina.",
+contact:"Ingresso libero"
+}
+
 ];
 
-let currentCategory = "Tutti";
 
-function renderEvents() {
-  const query = document.getElementById("search").value.toLowerCase();
-  const city = document.getElementById("city").value;
-  const filtered = events.filter(e =>
-    (currentCategory === "Tutti" || e.type === currentCategory) &&
-    (city === "tutti" || e.city === city) &&
-    (`${e.title} ${e.place} ${e.city} ${e.type}`.toLowerCase().includes(query))
-  );
+let filter="all";
 
-  const grid = document.getElementById("eventsGrid");
-  grid.innerHTML = filtered.map((e,i)=>`
-    <article class="card">
-      <div class="card-image" style="background:${e.img}">
-        <div class="date"><small>AGO</small>14</div>
-      </div>
-      <div class="card-body">
-        <span class="tag">${e.type}</span>
-        <h3>${e.title}</h3>
-        <p>📍 ${e.place} • ${e.city}</p>
-        <p>🕒 ${e.time} • ${e.price}</p>
-        <button onclick="showEvent(${i})">Vedi evento</button>
-      </div>
-    </article>`).join("");
 
-  document.getElementById("resultCount").textContent = `${filtered.length} eventi`;
+const $=x=>document.querySelector(x);
+
+
+const esc=x=>String(x??"").replace(
+/[&<>"']/g,
+m=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[m])
+);
+
+
+function events(){
+
+let a=[];
+
+try{
+
+a=JSON.parse(
+localStorage.getItem("stasera")||"[]"
+);
+
+}catch(e){}
+
+return [...a,...demo];
+
 }
 
-function showEvent(index) {
-  const e = events[index];
-  document.getElementById("modalContent").innerHTML = `
-    <p class="eyebrow">${e.type.toUpperCase()}</p>
-    <h2>${e.title}</h2>
-    <p>📍 ${e.place}, ${e.city}</p>
-    <p>🕒 14 agosto 2026 — ${e.time}</p>
-    <p>🎟️ Ingresso: ${e.price}</p>
-    <p>Questa è una demo. Nella versione reale qui ci saranno descrizione, foto, contatti, mappa e pulsante per prenotare/acquistare.</p>
-    <button class="submit" onclick="closeModal()">Chiudi</button>`;
-  document.getElementById("modal").classList.remove("hidden");
+
+function label(s){
+
+return new Date(
+s+"T12:00"
+).toLocaleDateString(
+"it-IT",
+{
+weekday:"short",
+day:"numeric",
+month:"short"
+}
+);
+
 }
 
-function closeModal(){document.getElementById("modal").classList.add("hidden")}
 
-document.querySelectorAll(".category").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    currentCategory=btn.dataset.category;
-    renderEvents();
-  });
+function matchesDay(e){
+
+let t=new Date();
+
+t.setHours(0,0,0,0);
+
+let d=new Date(e.date+"T00:00");
+
+let n=Math.round(
+(d-t)/86400000
+);
+
+
+if(filter=="today")
+return n==0;
+
+if(filter=="tomorrow")
+return n==1;
+
+if(filter=="weekend")
+return n>=0 &&
+n<=6 &&
+[0,5,6].includes(d.getDay());
+
+return true;
+
+}
+
+
+function render(scroll=false){
+
+let q=$("#q")
+.value
+.toLowerCase()
+.trim();
+
+let z=$("#zone").value;
+
+
+let list=events().filter(
+
+e=>
+matchesDay(e)&&
+(!z||e.city==z)&&
+(
+!q||
+[
+e.title,
+e.city,
+e.venue,
+e.artist,
+e.cat
+]
+.join(" ")
+.toLowerCase()
+.includes(q)
+)
+
+);
+
+
+$("#count").textContent=
+list.length+
+" event"+
+(list.length==1?"o":"i");
+
+
+$("#grid").innerHTML=
+
+list.length?
+
+list.map(e=>`
+
+<article class="event">
+
+<div class="pic">
+
+${
+e.image
+?
+`<img src="${esc(e.image)}" alt="">`
+:
+"🎉"
+}
+
+<span class="tag">
+${esc(e.cat)}
+</span>
+
+</div>
+
+
+<div class="body">
+
+<h3>
+${esc(e.title)}
+</h3>
+
+
+<div class="meta">
+
+📍 ${esc(e.city)}
+· ${esc(e.venue)}
+
+<br>
+
+🗓️ ${label(e.date)}
+· ${esc(e.time)}
+
+${
+
+e.artist
+?
+`<br>🎧 ${esc(e.artist)}`
+:
+""
+
+}
+
+</div>
+
+
+<div class="price ${
++e.price==0?"free":""
+}">
+
+${
++e.price==0
+?
+"Ingresso gratuito"
+:
+"€ "+
+(+e.price)
+.toFixed(2)
+.replace(".",",")
+}
+
+</div>
+
+
+<div class="actions">
+
+<button
+class="btn secondary"
+onclick="detail(${e.id})"
+>
+
+Vedi evento
+
+</button>
+
+</div>
+
+</div>
+
+</article>
+
+`).join("")
+
+:
+
+`
+
+<div class="empty">
+
+😕 Nessun evento trovato.
+
+<br><br>
+
+<button
+class="btn primary"
+onclick="openM('add')"
+>
+
+Pubblica il primo evento
+
+</button>
+
+</div>
+
+`;
+
+
+if(scroll)
+
+$("#eventi")
+.scrollIntoView({
+behavior:"smooth"
 });
-document.getElementById("searchBtn").addEventListener("click",renderEvents);
-document.getElementById("search").addEventListener("input",renderEvents);
-document.getElementById("city").addEventListener("change",renderEvents);
-document.getElementById("closeModal").addEventListener("click",closeModal);
-document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
-document.getElementById("publishBtn").addEventListener("click",()=>{
-  document.getElementById("modalContent").innerHTML=`
-    <p class="eyebrow">PUBBLICA EVENTO
+
+}
+
+
+function openM(id){
+
+$("#"+id)
+.classList
+.add("show");
+
+document.body.style.overflow="hidden";
+
+}
+
+
+function closeM(id){
+
+$("#"+id)
+.classList
+.remove("show");
+
+document.body.style.overflow="";
+
+}
+
+
+document
+.querySelectorAll(".modal")
+.forEach(
+
+m=>m.onclick=e=>{
+
+if(e.target==m)
+closeM(m.id);
+
+}
+
+);
+
+
+document
+.querySelectorAll(".filter")
+.forEach(
+
+b=>b.onclick=()=>{
+
+document
+.querySelectorAll(".filter")
+.forEach(
+x=>x.classList.remove("active")
+);
+
+b.classList.add("active");
+
+filter=b.dataset.f;
+
+render();
+
+}
+
+);
+
+
+$("#q").oninput=render;
+
+$("#zone").onchange=render;
+
+
+function detail(id){
+
+let e=events()
+.find(x=>x.id==id);
+
+
+$("#dt").textContent=e.title;
+
+
+$("#dc").innerHTML=`
+
+${
+e.image
+?
+`<img
+class="detailimg"
+src="${esc(e.image)}"
+alt=""
+>`
+:
+""
+}
+
+
+<div class="detail">
+
+📍 <b>
+${esc(e.city)}
+</b>
+—
+${esc(e.venue)}
+
+<br>
+
+🗓️
+${label(e.date)}
+alle
+${esc(e.time)}
+
+<br>
+
+${
+e.artist
+?
+"🎧 "+esc(e.artist)+"<br>"
+:
+""
+}
+
+💶
+
+${
++e.price==0
+?
+"Ingresso gratuito"
+:
+"€ "+(+e.price)
+.toFixed(2)
+.replace(".",",")
+}
+
+<br>
+
+${
+e.contact
+?
+"📞 "+esc(e.contact)
+:
+""
+}
+
+<p>
+${esc(e.desc||"Nessuna descrizione.")}
+</p>
+
+</div>
+
+`;
+
+
+openM("detail");
+
+}
+
+
+$("#form").onsubmit=e=>{
+
+e.preventDefault();
+
+
+let o=Object.fromEntries(
+new FormData(e.target)
+);
+
+
+o.id=Date.now();
+
+o.price=+o.price||0;
+
+
+let a=[];
+
+
+try{
+
+a=JSON.parse(
+localStorage.getItem("stasera")||"[]"
+);
+
+}catch(x){}
+
+
+a.unshift(o);
+
+
+localStorage.setItem(
+"stasera",
+JSON.stringify(a)
+);
+
+
+e.target.reset();
+
+
+closeM("add");
+
+render();
+
+toast("🎉 Evento pubblicato!");
+
+};
+
+
+function toast(t){
+
+$("#toast")
+.textContent=t;
+
+$("#toast")
+.classList
+.add("on");
+
+
+setTimeout(
+()=>
+$("#toast")
+.classList.remove("on"),
+2200
+);
+
+}
+
+
+render();
+
+</script>
+
+</body>
+</html>
